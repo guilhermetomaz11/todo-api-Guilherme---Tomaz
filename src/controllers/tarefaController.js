@@ -25,8 +25,18 @@ async function buscarPorId(req, res) {
   }
 }
 
+async function criar(req, res) {
+  try {
+    const novaTarefa = await tarefaService.criarTarefa(req.body);
+    res.status(201).json(novaTarefa);
+  } catch (erro) {
+    res.status(500).json({ erro: "Erro ao criar tarefa" });
+  }
+}
+
 // Exporta as funcoes do controller
 module.exports = {
   listar,
   buscarPorId,
+  criar,
 };
