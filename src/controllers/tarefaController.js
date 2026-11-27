@@ -27,7 +27,7 @@ async function buscarPorId(req, res) {
 
 async function criar(req, res) {
   try {
-    const erro = tarefaService.validarTarefa(req.body, true);
+    const erro = await tarefaService.validarTarefa(req.body, true);
     if (erro) {
       res.status(400).json({ erro: erro });
       return;
@@ -42,7 +42,7 @@ async function criar(req, res) {
 
 async function atualizar(req, res) {
   try {
-    const erro = tarefaService.validarTarefa(req.body, true);
+    const erro = await tarefaService.validarTarefa(req.body, true);
     if (erro) {
       res.status(400).json({ erro: erro });
       return;
@@ -64,7 +64,7 @@ async function atualizar(req, res) {
 
 async function atualizarParcial(req, res) {
   try {
-    const erro = tarefaService.validarTarefa(req.body, false);
+    const erro = await tarefaService.validarTarefa(req.body, false);
     if (erro) {
       res.status(400).json({ erro: erro });
       return;
