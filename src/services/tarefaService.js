@@ -27,9 +27,21 @@ function validarTarefa(dados, completo) {
   return null;
 }
 
-async function listarTarefas() {
+async function listarTarefas(filtros = {}) {
   const [linhas] = await db.query("SELECT * FROM tarefas");
-  return linhas;
+  let resultado = linhas;
+
+  if (filtros.status) {
+    resultado = resultado.filter((tarefa) => tarefa.status === filtros.status);
+  }
+
+  if (filtros.prioridade) {
+    resultado = resultado.filter(
+      (tarefa) => tarefa.prioridade === filtros.prioridade
+    );
+  }
+
+  return resultado;
 }
 
 async function buscarTarefaPorId(id) {
