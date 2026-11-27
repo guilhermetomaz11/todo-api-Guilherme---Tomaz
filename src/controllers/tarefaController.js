@@ -34,9 +34,43 @@ async function criar(req, res) {
   }
 }
 
+async function atualizar(req, res) {
+  try {
+    const tarefaAtualizada = await tarefaService.atualizarTarefa(
+      req.params.id,
+      req.body
+    );
+    if (!tarefaAtualizada) {
+      res.status(404).json({ erro: "Tarefa nao encontrada" });
+      return;
+    }
+    res.status(200).json(tarefaAtualizada);
+  } catch (erro) {
+    res.status(500).json({ erro: "Erro ao atualizar tarefa" });
+  }
+}
+
+async function atualizarParcial(req, res) {
+  try {
+    const tarefaAtualizada = await tarefaService.atualizarParcialTarefa(
+      req.params.id,
+      req.body
+    );
+    if (!tarefaAtualizada) {
+      res.status(404).json({ erro: "Tarefa nao encontrada" });
+      return;
+    }
+    res.status(200).json(tarefaAtualizada);
+  } catch (erro) {
+    res.status(500).json({ erro: "Erro ao atualizar tarefa parcialmente" });
+  }
+}
+
 // Exporta as funcoes do controller
 module.exports = {
   listar,
   buscarPorId,
   criar,
+  atualizar,
+  atualizarParcial,
 };
