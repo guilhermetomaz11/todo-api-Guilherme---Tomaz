@@ -7,7 +7,7 @@ async function listar(req, res) {
   try {
     const tarefas = await tarefaService.listarTarefas();
     res.status(200).json(tarefas);
-  } catch (erro) {
+  } catch (err) {
     res.status(500).json({ erro: "Erro ao listar tarefas" });
   }
 }
@@ -20,22 +20,34 @@ async function buscarPorId(req, res) {
       return;
     }
     res.status(200).json(tarefa);
-  } catch (erro) {
+  } catch (err) {
     res.status(500).json({ erro: "Erro ao buscar tarefa" });
   }
 }
 
 async function criar(req, res) {
   try {
+    const erro = tarefaService.validarTarefa(req.body, true);
+    if (erro) {
+      res.status(400).json({ erro: erro });
+      return;
+    }
+
     const novaTarefa = await tarefaService.criarTarefa(req.body);
     res.status(201).json(novaTarefa);
-  } catch (erro) {
+  } catch (err) {
     res.status(500).json({ erro: "Erro ao criar tarefa" });
   }
 }
 
 async function atualizar(req, res) {
   try {
+    const erro = tarefaService.validarTarefa(req.body, true);
+    if (erro) {
+      res.status(400).json({ erro: erro });
+      return;
+    }
+
     const tarefaAtualizada = await tarefaService.atualizarTarefa(
       req.params.id,
       req.body
@@ -45,13 +57,19 @@ async function atualizar(req, res) {
       return;
     }
     res.status(200).json(tarefaAtualizada);
-  } catch (erro) {
+  } catch (err) {
     res.status(500).json({ erro: "Erro ao atualizar tarefa" });
   }
 }
 
 async function atualizarParcial(req, res) {
   try {
+    const erro = tarefaService.validarTarefa(req.body, false);
+    if (erro) {
+      res.status(400).json({ erro: erro });
+      return;
+    }
+
     const tarefaAtualizada = await tarefaService.atualizarParcialTarefa(
       req.params.id,
       req.body
@@ -61,7 +79,7 @@ async function atualizarParcial(req, res) {
       return;
     }
     res.status(200).json(tarefaAtualizada);
-  } catch (erro) {
+  } catch (err) {
     res.status(500).json({ erro: "Erro ao atualizar tarefa parcialmente" });
   }
 }
@@ -74,7 +92,7 @@ async function deletar(req, res) {
       return;
     }
     res.status(204).send();
-  } catch (erro) {
+  } catch (err) {
     res.status(500).json({ erro: "Erro ao deletar tarefa" });
   }
 }
