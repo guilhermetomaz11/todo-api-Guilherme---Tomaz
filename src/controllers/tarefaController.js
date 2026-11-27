@@ -66,6 +66,19 @@ async function atualizarParcial(req, res) {
   }
 }
 
+async function deletar(req, res) {
+  try {
+    const apagou = await tarefaService.deletarTarefa(req.params.id);
+    if (!apagou) {
+      res.status(404).json({ erro: "Tarefa nao encontrada" });
+      return;
+    }
+    res.status(204).send();
+  } catch (erro) {
+    res.status(500).json({ erro: "Erro ao deletar tarefa" });
+  }
+}
+
 // Exporta as funcoes do controller
 module.exports = {
   listar,
@@ -73,4 +86,5 @@ module.exports = {
   criar,
   atualizar,
   atualizarParcial,
+  deletar,
 };
