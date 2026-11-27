@@ -1,61 +1,59 @@
-# API de Tarefas
+# Projeto Final — API de Tarefas
 
-**Aluno(a):** Guilherme Tomaz Camara
+**Aluno(a):** Guilherme Tomaz
 
-API de gestão de tarefas feita com Node.js, Express e MySQL, no padrão MVC.
-
-## Como rodar
-
-1. `npm install`
-2. Copie o arquivo `.env.example` para `.env` e coloque a senha do seu MySQL.
-3. No MySQL Workbench, abra e rode o arquivo `src/database/todo.sql` (raio ⚡).
-4. `npm run dev` → o terminal mostra `Conectado ao MySQL!`.
-5. Para conferir a API, em outro terminal: `npm run conferir`.
-
-## Endpoints
-
-_(Sprint 2: uma linha para cada rota da API)_
-
-| Método | Rota | O que faz | Status de sucesso |
-|---|---|---|:---:|
-| GET | /tarefas | _(preencher)_ | 200 |
-
-## Diagrama de classes
-
-![Diagrama de classes](docs/diagrama-classes.png)
+**Quadro usado:** Trello
 
 ---
 
-# Acompanhamento do projeto
+## Diagrama de Classes
 
-**Quadro usado:** _(preencher: GitHub Projects ou Trello)_
+![Diagrama de Classes](docs/diagrama-classes.png)
 
-## Sprint 1 — Tarefas
+---
 
-**Quadro no início:**
+## Acompanhamento das Sprints
 
-![Quadro no início do Sprint 1](docs/sprint1-inicio.png)
+### Sprint 1 — CRUD de Tarefas
+- **Início:**
+  ![Início Sprint 1](docs/sprint1-inicio.png)
+- **Fim:**
+  ![Fim Sprint 1](docs/sprint1-fim.png)
+- **Placar (`npm run conferir`):** Sprint 1: 14 de 14 | Bônus: 0 de 5
 
-**Quadro no fim:**
+### Sprint 2 — Categorias e Relacionamento
+- **Início:**
+  ![Início Sprint 2](docs/sprint2-inicio.png)
+- **Fim:**
+  ![Fim Sprint 2](docs/sprint2-fim.png)
+- **Placar (`npm run conferir`):** Sprint 2: 8 de 8 | Bônus: 0 de 5
 
-![Quadro no fim do Sprint 1](docs/sprint1-fim.png)
+---
 
-**Placar do `npm run conferir`:** Sprint 1: _(preencher)_ de 14 · Bônus: _(preencher)_ de 5
+## Tabela de Endpoints
 
-## Sprint 2 — Categorias e relacionamento
+| Método | Rota | Descrição | Sucesso | Erros |
+| :--- | :--- | :--- | :---: | :---: |
+| `GET` | `/tarefas` | Lista todas as tarefas (com suporte a filtros opcionais) | `200` | — |
+| `GET` | `/tarefas/:id` | Busca uma tarefa específica pelo ID | `200` | `400`, `404` |
+| `POST` | `/tarefas` | Cadastra uma nova tarefa | `201` | `400` |
+| `PUT` | `/tarefas/:id` | Atualiza todos os dados de uma tarefa existente | `200` | `400`, `404` |
+| `PATCH` | `/tarefas/:id` | Atualiza parcialmente os dados de uma tarefa | `200` | `400`, `404` |
+| `DELETE` | `/tarefas/:id` | Remove uma tarefa pelo ID | `204` | `400`, `404` |
+| `GET` | `/categorias` | Lista todas as categorias | `200` | — |
+| `GET` | `/categorias/:id` | Busca uma categoria específica pelo ID | `200` | `400`, `404` |
+| `POST` | `/categorias` | Cadastra uma nova categoria | `201` | `400` |
+| `DELETE` | `/categorias/:id` | Remove uma categoria (se não possuir tarefas vinculadas) | `204` | `400`, `404`, `409` |
 
-**Quadro no início:**
+---
 
-![Quadro no início do Sprint 2](docs/sprint2-inicio.png)
+## Reflexão Final
 
-**Quadro no fim:**
+1. **O que funcionou bem durante o desenvolvimento?**
+   A separação do projeto em camadas (rotas, controllers e services) facilitou bastante a organização do código e a localização de erros, além de permitir reaproveitar a mesma lógica estrutural da API da Livraria e validar rapidamente cada entrega com o script de testes automatizados (`npm run conferir`).
 
-![Quadro no fim do Sprint 2](docs/sprint2-fim.png)
+2. **Qual foi a maior dificuldade encontrada e como foi resolvida?**
+   Garantir que todas as validações de entrada (campos obrigatórios, valores permitidos para prioridade/status e integridade da chave estrangeira `categoria_id`) retornassem exatamente os status HTTP e mensagens esperados pelo contrato da API. Isso foi resolvido testando cada caso de erro individualmente e ajustando as verificações na camada de service.
 
-**Placar do `npm run conferir`:** Sprint 1: _(preencher)_ de 14 · Sprint 2: _(preencher)_ de 8 · Bônus: _(preencher)_ de 5
-
-## Reflexão final
-
-- **O que aprendi:** _(preencher)_
-- **O que foi mais difícil:** _(preencher)_
-- **O que eu faria diferente:** _(preencher)_
+3. **Como o uso do quadro Kanban ajudou na organização das sprints?**
+   Dividir o backlog em histórias pequenas (`H01` a `H10`) e acompanhar o fluxo entre as colunas *Fazer*, *Fazendo* e *Feito* ajudou a manter o foco em uma funcionalidade de cada vez, evitando tentar implementar tudo ao mesmo tempo e garantindo visibilidade clara do que já estava pronto.
