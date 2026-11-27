@@ -3,5 +3,30 @@
 const tarefaService = require("../services/tarefaService");
 
 // As funcoes do controller entram aqui.
+async function listar(req, res) {
+  try {
+    const tarefas = await tarefaService.listarTarefas();
+    res.status(200).json(tarefas);
+  } catch (erro) {
+    res.status(500).json({ erro: "Erro ao listar tarefas" });
+  }
+}
 
-module.exports = {};
+async function buscarPorId(req, res) {
+  try {
+    const tarefa = await tarefaService.buscarTarefaPorId(req.params.id);
+    if (!tarefa) {
+      res.status(404).json({ erro: "Tarefa nao encontrada" });
+      return;
+    }
+    res.status(200).json(tarefa);
+  } catch (erro) {
+    res.status(500).json({ erro: "Erro ao buscar tarefa" });
+  }
+}
+
+// Exporta as funcoes do controller
+module.exports = {
+  listar,
+  buscarPorId,
+};

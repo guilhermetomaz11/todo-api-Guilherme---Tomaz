@@ -7,5 +7,18 @@ const PRIORIDADES = ["baixa", "media", "alta"];
 const STATUS = ["a_fazer", "fazendo", "feita"];
 
 // As funcoes do service entram aqui.
+async function listarTarefas() {
+  const [linhas] = await db.query("SELECT * FROM tarefas");
+  return linhas;
+}
 
-module.exports = {};
+async function buscarTarefaPorId(id) {
+  const [linhas] = await db.query("SELECT * FROM tarefas WHERE id = ?", [id]);
+  return linhas[0];
+}
+
+// Exporta as funcoes do service
+module.exports = {
+  listarTarefas,
+  buscarTarefaPorId,
+};
