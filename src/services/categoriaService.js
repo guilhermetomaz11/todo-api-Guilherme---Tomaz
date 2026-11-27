@@ -1,3 +1,5 @@
+// SERVICE: a logica de Categoria e o SQL que vai para o banco.
+
 const { db } = require("../config/db");
 
 function validarCategoria(dados) {
@@ -25,6 +27,15 @@ async function criarCategoria(dados) {
   return await buscarCategoriaPorId(resultado.insertId);
 }
 
+async function atualizarCategoria(id, dados) {
+  const [resultado] = await db.query(
+    "UPDATE categorias SET nome = ? WHERE id = ?",
+    [dados.nome, id]
+  );
+  if (resultado.affectedRows === 0) return null;
+  return await buscarCategoriaPorId(id);
+}
+
 async function deletarCategoria(id) {
   // Verifica se existem tarefas ligadas a esta categoria
   const [tarefas] = await db.query(
@@ -39,10 +50,12 @@ async function deletarCategoria(id) {
   return resultado.affectedRows > 0;
 }
 
+// Exporta as funcoes do service
 module.exports = {
   validarCategoria,
   listarCategorias,
   buscarCategoriaPorId,
   criarCategoria,
+  atualizarCategoria,
   deletarCategoria,
 };

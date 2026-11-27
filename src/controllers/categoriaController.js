@@ -1,3 +1,5 @@
+// CONTROLLER: recebe da rota, chama o service e devolve a resposta.
+
 const categoriaService = require("../services/categoriaService");
 
 async function listar(req, res) {
@@ -37,6 +39,28 @@ async function criar(req, res) {
   }
 }
 
+async function atualizar(req, res) {
+  try {
+    const erro = categoriaService.validarCategoria(req.body);
+    if (erro) {
+      res.status(400).json({ erro: erro });
+      return;
+    }
+
+    const categoriaAtualizada = await categoriaService.atualizarCategoria(
+      req.params.id,
+      req.body
+    );
+    if (!categoriaAtualizada) {
+      res.status(404).json({ erro: "Categoria nao encontrada" });
+      return;
+    }
+    res.status(200).json(categoriaAtualizada);
+  } catch (err) {
+    res.status(500).json({ erro: "Erro ao atualizar categoria" });
+  }
+}
+
 async function deletar(req, res) {
   try {
     const resultado = await categoriaService.deletarCategoria(req.params.id);
@@ -54,9 +78,11 @@ async function deletar(req, res) {
   }
 }
 
+// Exporta as funcoes do controller
 module.exports = {
   listar,
   buscarPorId,
   criar,
+  atualizar,
   deletar,
 };
