@@ -2,16 +2,16 @@
 
 const categoriaService = require("../services/categoriaService");
 
-async function listar(req, res) {
+async function listar(req, res, next) {
   try {
     const categorias = await categoriaService.listarCategorias();
     res.status(200).json(categorias);
   } catch (err) {
-    res.status(500).json({ erro: "Erro ao listar categorias" });
+    next(err);
   }
 }
 
-async function buscarPorId(req, res) {
+async function buscarPorId(req, res, next) {
   try {
     const categoria = await categoriaService.buscarCategoriaPorId(req.params.id);
     if (!categoria) {
@@ -20,30 +20,30 @@ async function buscarPorId(req, res) {
     }
     res.status(200).json(categoria);
   } catch (err) {
-    res.status(500).json({ erro: "Erro ao buscar categoria" });
+    next(err);
   }
 }
 
-async function criar(req, res) {
+async function criar(req, res, next) {
   try {
     const erro = categoriaService.validarCategoria(req.body);
     if (erro) {
-      res.status(400).json({ erro: erro });
+      res.status(400).json({ erro });
       return;
     }
 
     const novaCategoria = await categoriaService.criarCategoria(req.body);
     res.status(201).json(novaCategoria);
   } catch (err) {
-    res.status(500).json({ erro: "Erro ao criar categoria" });
+    next(err);
   }
 }
 
-async function atualizar(req, res) {
+async function atualizar(req, res, next) {
   try {
     const erro = categoriaService.validarCategoria(req.body);
     if (erro) {
-      res.status(400).json({ erro: erro });
+      res.status(400).json({ erro });
       return;
     }
 
@@ -57,11 +57,11 @@ async function atualizar(req, res) {
     }
     res.status(200).json(categoriaAtualizada);
   } catch (err) {
-    res.status(500).json({ erro: "Erro ao atualizar categoria" });
+    next(err);
   }
 }
 
-async function deletar(req, res) {
+async function deletar(req, res, next) {
   try {
     const resultado = await categoriaService.deletarCategoria(req.params.id);
     if (resultado === "CONFLITO") {
@@ -74,7 +74,7 @@ async function deletar(req, res) {
     }
     res.status(204).send();
   } catch (err) {
-    res.status(500).json({ erro: "Erro ao deletar categoria" });
+    next(err);
   }
 }
 
